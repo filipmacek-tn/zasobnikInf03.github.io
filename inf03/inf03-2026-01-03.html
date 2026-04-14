@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ściągawka INF.03 - Pola Figur Płaskich</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #2980b9; /* Niebieski akcent dopasowany do arkusza */
+            --code-bg: #2d2d2d;
+            --code-color: #f8f8f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .poster-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e1e8ed;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+        }
+
+        .card h2::before {
+            content: '📌';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #34495e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        code {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            border: 1px solid #111;
+        }
+
+        .highlight { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .variable { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster-container">
+    <header>
+        <h1>🚀 Ściągawka Egzaminacyjna INF.03</h1>
+        <p>Zadanie: Pola Figur Płaskich (SG) – JavaScript, DOM i CSS</p>
+    </header>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <h2>1. JavaScript: Dynamiczna zmiana atrybutu src</h2>
+            <p>Częsty motyw: klikasz miniaturę (np. trójkąt), a obok/powyżej duży obrazek podmienia się na odpowiadającą jej dużą wersję.</p>
+
+            <h3>Przekazywanie argumentu w HTML</h3>
+            <p>Do funkcji przypisanej do zdarzenia <code>onclick</code> wysyłamy liczbę identyfikującą kliknięty element:</p>
+            <pre><span class="highlight">&lt;img</span> <span class="variable">src</span>=<span class="string">"1m.bmp"</span> <span class="variable">onclick</span>=<span class="string">"Choice(1)"</span><span class="highlight">&gt;</span>
+<span class="highlight">&lt;img</span> <span class="variable">src</span>=<span class="string">"2m.bmp"</span> <span class="variable">onclick</span>=<span class="string">"Choice(2)"</span><span class="highlight">&gt;</span></pre>
+
+            <h3>Skrypt zmieniający źródło obrazka</h3>
+            <pre><span class="highlight">function</span> <span class="variable">Choice</span>(n) {
+    <span class="comment">// Pobieramy główny (duży) obrazek po jego ID</span>
+    <span class="highlight">let</span> img = <span class="variable">document</span>.<span class="highlight">getElementById</span>(<span class="string">"big"</span>);
+
+    <span class="comment">// Zmieniamy atrybut .src w zależności od przekazanego argumentu</span>
+    <span class="highlight">if</span> (n == <span class="string">1</span>) {
+        img.<span class="variable">src</span> = <span class="string">"1d.bmp"</span>;
+    } <span class="highlight">else if</span> (n == <span class="string">2</span>) {
+        img.<span class="variable">src</span> = <span class="string">"2d.bmp"</span>;
+    }
+}</pre>
+        </div>
+
+        <div class="card">
+            <h2>2. JavaScript: Logika oparta na zawartości strony</h2>
+            <p>Największa pułapka zadania: skrypt obliczający pole musi "wiedzieć", jaka figura jest aktualnie wyświetlana, i na tej podstawie wybrać odpowiedni wzór.</p>
+
+            <h3>Sprawdzanie ścieżki za pomocą .includes()</h3>
+            <p>Odczytanie atrybutu <code>img.src</code> w JS często zwraca pełny adres (np. <i>http://localhost/2d.bmp</i>). Zamiast porównywać cały ciąg użyj metody <code>includes()</code>.</p>
+            <pre><span class="highlight">function</span> <span class="variable">Calc</span>() {
+    <span class="highlight">let</span> a = <span class="variable">document</span>.<span class="highlight">getElementById</span>(<span class="string">"first"</span>).<span class="variable">value</span>;
+    <span class="highlight">let</span> b = <span class="variable">document</span>.<span class="highlight">getElementById</span>(<span class="string">"second"</span>).<span class="variable">value</span>;
+    <span class="highlight">let</span> img = <span class="variable">document</span>.<span class="highlight">getElementById</span>(<span class="string">"big"</span>);
+    <span class="highlight">let</span> result = <span class="variable">document</span>.<span class="highlight">getElementById</span>(<span class="string">"result"</span>);
+    <span class="highlight">let</span> pole;
+
+    <span class="comment">// Sprawdzamy czy źródło obrazka zawiera tekst "2d.bmp" (prostokąt)</span>
+    <span class="highlight">if</span> (img.<span class="variable">src</span>.<span class="highlight">includes</span>(<span class="string">"2d.bmp"</span>)) {
+        pole = a * b;
+    } <span class="highlight">else</span> { <span class="comment">// Jeśli to nie prostokąt, to jest trójkąt</span>
+        pole = (a * b) / <span class="string">2</span>;
+    }
+
+    <span class="comment">// Wypisanie wyniku do HTML</span>
+    result.<span class="variable">innerHTML</span> = pole;
+}</pre>
+        </div>
+
+        <div class="card">
+            <h2>3. HTML: Znaki specjalne i indeksy</h2>
+            <p>Zadanie wymagało wpisania matematycznego wzoru na pole koła: P = Π * r² (Pi r kwadrat).</p>
+
+            <h3>Piktogram / Encja Pi</h3>
+            <p>Korzystając z tabelki dołączonej do arkusza używamy tzw. "kodu encji" z obowiązkowym znakiem <code>&</code> na początku (lub <code>&#</code> dla numeru) i <code>;</code> na końcu.</p>
+            <pre><span class="highlight">&lt;p&gt;</span>Pole koła: P = <span class="string">&amp;#928;</span> * r<span class="highlight">&lt;/p&gt;</span></pre>
+
+            <h3>Indeks górny (Superscript)</h3>
+            <p>Aby zrobić "kwadrat" (cyfrę 2 u góry), używamy znacznika <code>&lt;sup&gt;</code>.</p>
+            <pre><span class="highlight">&lt;p&gt;</span>Pole koła: P = &amp;#928; * r<span class="highlight">&lt;sup&gt;</span>2<span class="highlight">&lt;/sup&gt;&lt;/p&gt;</span></pre>
+        </div>
+
+        <div class="card">
+            <h2>4. CSS: Cienie obrazów i pseudo-elementy</h2>
+
+            <h3>Powiększanie pierwszej litery (:first-letter)</h3>
+            <p>Wymóg: "pierwsza litera nagłówka ma rozmiar czcionki 200%". Realizujemy to dedykowanym pseudo-elementem.</p>
+            <pre><span class="highlight">h3:first-letter</span> {
+    <span class="variable">font-size</span>: <span class="string">200%</span>;
+}</pre>
+
+            <h3>Cień elementu (box-shadow)</h3>
+            <p>Wymóg: cień przesunięty o 5px w pionie i poziomie, rozmycie 10px, kolor DimGray.</p>
+            <p>Kolejność wartości: <b>oś X, oś Y, rozmycie(blur), kolor.</b></p>
+            <pre><span class="highlight">.choice</span> {
+    <span class="variable">box-shadow</span>: <span class="string">5px 5px 10px dimgray</span>;
+    <span class="variable">border-radius</span>: <span class="string">10px</span>;
+    <span class="variable">cursor</span>: <span class="string">pointer</span>; <span class="comment">/* Kursor zmienia się na "łapkę" */</span>
+}</pre>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

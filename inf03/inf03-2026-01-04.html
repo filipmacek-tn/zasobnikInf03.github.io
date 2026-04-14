@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ściągawka INF.03 - System dla maturzystów</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-color: #0F0F64; /* Ciemnoniebieski z arkusza */
+            --accent-color: #2b6ba0; /* Niebieski akcent */
+            --code-bg: #2d2d2d;
+            --code-color: #f8f8f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .poster-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e1e8ed;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+        }
+
+        .card h2::before {
+            content: '📌';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #34495e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        code {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            border: 1px solid #111;
+        }
+
+        .highlight { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .variable { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster-container">
+    <header>
+        <h1>🚀 Ściągawka Egzaminacyjna INF.03</h1>
+        <p>Zadanie: System dla maturzystów (SG) – Zaawansowane SQL i przekazywanie wielu zmiennych</p>
+    </header>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <h2>1. SQL: Średnia i grupowanie (GROUP BY)</h2>
+            <p>Aby policzyć średnią ocen dla poszczególnych maturzystów z tabeli, w której znajduje się mnóstwo wyników z różnych przedmiotów, należy użyć <code>GROUP BY</code>.</p>
+
+            <h3>Wybór najlepszego wyniku ze średnich</h3>
+            <p>Liczymy średnią z punktów (<code>AVG</code>), nazywamy ją jako "Wynik", grupujemy po id maturzysty, sortujemy malejąco i ucinamy do jednego rekordu.</p>
+            <pre><span class="highlight">SELECT</span> maturzysta_id, <span class="highlight">AVG</span>(punkty) <span class="highlight">AS</span> <span class="string">'Wynik'</span>
+<span class="highlight">FROM</span> wynik
+<span class="highlight">GROUP BY</span> maturzysta_id
+<span class="highlight">ORDER BY</span> Wynik <span class="highlight">DESC LIMIT</span> <span class="string">1</span>;</pre>
+        </div>
+
+        <div class="card">
+            <h2>2. SQL: Unikalne rekordy i MIN/MAX</h2>
+            <p>Egzamin często prosi o wylistowanie danych z bazy, ale tak, aby się nie powtarzały, lub o znalezienie najmniejszej/największej wartości w kolumnie.</p>
+
+            <h3>Wyciąganie unikalnych wartości (DISTINCT)</h3>
+            <p>Słowo to gwarantuje, że jeśli np. matematyka pojawia się w tabeli 100 razy, w wyniku pojawi się tylko raz.</p>
+            <pre><span class="highlight">SELECT DISTINCT</span> przedmiot <span class="highlight">FROM</span> arkusz;</pre>
+
+            <h3>Najstarszy i najmłodszy rocznik (MIN i MAX)</h3>
+            <p>Funkcje te pozwalają wyciągnąć minimalną i maksymalną wartość dla konkretnej kolumny (np. dla roku).</p>
+            <pre><span class="highlight">SELECT MIN</span>(rok), <span class="highlight">MAX</span>(rok) <span class="highlight">FROM</span> arkusz;</pre>
+        </div>
+
+        <div class="card">
+            <h2>3. PHP: Przesyłanie wielu zmiennych naraz (GET)</h2>
+            <p>Wcześniej przekazywaliśmy tylko ID. Tym razem musieliśmy w linku wysłać <code>id</code>, <code>imie</code> oraz <code>nazwisko</code>.</p>
+
+            <h3>Budowa linku w pętli (znak ampersand &amp;)</h3>
+            <p>Kolejne parametry oddzielamy znakiem <code>&amp;</code> wewnątrz atrybutu href.</p>
+            <pre><span class="highlight">echo</span> <span class="string">"&lt;a href='wynik.php?id=</span>{<span class="variable">$row</span>['id']}<span class="string">&amp;imie=</span>{<span class="variable">$row</span>['imie']}<span class="string">&amp;nazwisko=</span>{<span class="variable">$row</span>['nazwisko']}<span class="string">'&gt;...&lt;/a&gt;"</span>;</pre>
+
+            <h3>Odbieranie wielu wartości (wynik.php)</h3>
+            <p>Na nowej stronie odbieramy każdy parametr po prostu odwołując się do odpowiedniego klucza z tablicy <code>$_GET</code>.</p>
+            <pre><span class="comment">// Wypisanie odebranego imienia i nazwiska w nagłówku</span>
+<span class="highlight">echo</span> <span class="string">"&lt;h2&gt;</span>{<span class="variable">$_GET</span>['imie']} {<span class="variable">$_GET</span>['nazwisko']}<span class="string">&lt;/h2&gt;"</span>;
+
+<span class="comment">// Użycie ID bezpośrednio w zapytaniu SQL</span>
+<span class="variable">$query5</span> = <span class="string">"... WHERE wynik.maturzysta_id = </span>{<span class="variable">$_GET</span>['id']}<span class="string">"</span>;</pre>
+        </div>
+
+        <div class="card">
+            <h2>4. CSS: Flexbox i struktura strony</h2>
+            <p>Autorzy zrezygnowali z `float` na rzecz nowoczesnego `display: flex`. Warto zapamiętać to ułożenie.</p>
+
+            <h3>Ułożenie kolumnowe i wierszowe</h3>
+            <p>Kontener ustawia kierunek, w którym dzieci układają się obok siebie (row - w poziomie) lub pod sobą (column - w pionie).</p>
+            <pre><span class="highlight">#container-row</span> {
+    <span class="variable">display</span>: <span class="string">flex</span>;
+    <span class="variable">flex-direction</span>: <span class="string">row</span>; <span class="comment">/* Lewy pasek i reszta w poziomie */</span>
+}
+
+<span class="highlight">#container-column</span> {
+    <span class="variable">display</span>: <span class="string">flex</span>;
+    <span class="variable">flex-direction</span>: <span class="string">column</span>; <span class="comment">/* Górna sekcja i bloki w pionie */</span>
+}</pre>
+
+            <h3>Cień z parametrami rozmycia</h3>
+            <pre><span class="highlight">.block</span> {
+    <span class="variable">box-shadow</span>: <span class="string">3px 3px 5px black</span>; <span class="comment">/* X, Y, Blur, Color */</span>
+    <span class="variable">border-radius</span>: <span class="string">10px</span>;
+}</pre>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

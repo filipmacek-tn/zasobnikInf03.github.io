@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zasobnik INF.03 - Baza Ściągawek</title>
+  <style>
+    :root {
+      --bg-color: #f4f7f6;
+      --card-bg: #ffffff;
+      --primary-color: #2c3e50;
+      --accent-color: #1abc9c;
+      --text-color: #34495e;
+      --tag-bg: #e8f4f8;
+      --tag-color: #2980b9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      line-height: 1.6;
+      padding: 40px 20px;
+    }
+
+    .hub-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    header h1 {
+      font-size: 2.8em;
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+
+    header p {
+      font-size: 1.2em;
+      color: #7f8c8d;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+    }
+
+    .exam-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 25px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      border-top: 5px solid var(--accent-color);
+    }
+
+    .exam-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    }
+
+    .exam-card h2 {
+      color: var(--primary-color);
+      font-size: 1.4em;
+      margin-bottom: 10px;
+    }
+
+    .exam-card p {
+      flex-grow: 1;
+      margin-bottom: 20px;
+      color: #7f8c8d;
+      font-size: 0.95em;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .tag {
+      background-color: var(--tag-bg);
+      color: var(--tag-color);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8em;
+      font-weight: 600;
+    }
+
+    .btn-open {
+      display: inline-block;
+      text-align: center;
+      background-color: var(--accent-color);
+      color: white;
+      text-decoration: none;
+      padding: 12px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-open:hover {
+      background-color: #16a085;
+    }
+
+    /* Dodatkowy kolor dla nowszych arkuszy */
+    .exam-card.js-focus { border-top-color: #f39c12; }
+    .exam-card.db-focus { border-top-color: #e74c3c; }
+
+  </style>
+</head>
+<body>
+
+<div class="hub-container">
+  <header>
+    <h1>📚 Baza Ściągawek INF.03</h1>
+    <p>Twój osobisty zasobnik z opracowaniami trudnych arkuszy egzaminacyjnych</p>
+  </header>
+
+  <div class="grid-container">
+
+    <div class="exam-card db-focus">
+      <h2>Arkusz SG - Konfigurator samochodów</h2>
+      <a href="https://github.com/Chr1skyy/Egzamin-Zawodowy-E14-EE09-INF03/blob/main/inf03/inf03_2026_01_01/inf_03_2026_01_01_SG.pdf">
+        <h4>inf03-2026-01-01</h4></a><br>
+      <div class="tags">
+        <span class="tag">PHP w Tabelach</span>
+        <span class="tag">SQL (RAND, AVG)</span>
+        <span class="tag">Manual Fetch</span>
+        <span class="tag">CSS :hover</span>
+      </div>
+      <p>Zaawansowane zapytania agregujące i losujące z bazy, obliczenia złączonych danych bezpośrednio w PHP oraz ręczne wyciąganie wyników do tabel z atrybutem rowspan (bez pętli while).</p>
+      <a href="inf03/inf03-2026-01-01.html" class="btn-open">Otwórz ściągawkę 🚀</a>
+    </div>
+
+    <div class="exam-card db-focus">
+      <h2>Arkusz SG - Zdrowy bazarek</h2>
+      <a href="https://github.com/Chr1skyy/Egzamin-Zawodowy-E14-EE09-INF03/blob/main/inf03/inf03_2026_01_02/inf_03_2026_01_02_SG.pdf">
+        <h4>inf03-2026-01-02</h4></a><br>
+      <div class="tags">
+        <span class="tag">PHP</span>
+        <span class="tag">SQL (INSERT)</span>
+        <span class="tag">Formularz POST</span>
+        <span class="tag">CSS Layout</span>
+      </div>
+      <p>Przetwarzanie formularzy metodą POST, dynamiczne generowanie list rozwijanych (select), obliczenia w PHP oraz wstawianie nowych rekordów do bazy danych.</p>
+      <a href="inf03/inf03-2026-01-02.html" class="btn-open">Otwórz ściągawkę 🚀</a>
+    </div>
+
+    <div class="exam-card js-focus">
+      <h2>Arkusz SG - Pola figur płaskich</h2>
+      <a href="https://github.com/Chr1skyy/Egzamin-Zawodowy-E14-EE09-INF03/blob/main/inf03/inf03_2026_01_03/inf_03_2026_01_03_SG.pdf">
+        <h4>inf03-2026-01-03</h4></a><br>
+      <div class="tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">DOM (Zmiana src)</span>
+        <span class="tag">Znaki specjalne (HTML)</span>
+        <span class="tag">CSS :first-letter</span>
+      </div>
+      <p>Skrypty działające po stronie klienta: zmiana wyświetlanego obrazka po kliknięciu miniatury, instrukcje warunkowe uzależnione od atrybutu "src" oraz zastosowanie indeksów i encji HTML.</p>
+      <a href="inf03/inf03-2026-01-03.html" class="btn-open">Otwórz ściągawkę 🚀</a>
+    </div>
+
+    <div class="exam-card js-focus" style="border-top-color: #2b6ba0;">
+      <h2>Arkusz SG - System dla maturzystów</h2>
+      <a href="https://github.com/Chr1skyy/Egzamin-Zawodowy-E14-EE09-INF03/blob/main/inf03/inf03_2026_01_04/inf_03_2026_01_04_SG.pdf">
+        <h4>inf03-2026-01-04</h4></a><br>
+      <div class="tags">
+        <span class="tag">SQL (GROUP BY)</span>
+        <span class="tag">SQL (DISTINCT, MIN/MAX)</span>
+        <span class="tag">PHP Wielokrotny GET</span>
+        <span class="tag">CSS Flexbox</span>
+      </div>
+      <p>Skoncentrowane na zaawansowanym SQL: wyciąganie unikalnych wartości, funkcje agregujące, grupowanie wyników (GROUP BY) oraz przesyłanie wielu zmiennych jednocześnie przez pasek adresu.</p>
+      <a href="inf03/inf03-2026-01-04.html" class="btn-open">Otwórz ściągawkę 🚀</a>
+    </div>
+
+    <div class="exam-card db-focus" style="border-top-color: #800000;">
+      <h2>Arkusz SG - Zgłoszenia wydarzeń</h2>
+      <a href="https://github.com/Chr1skyy/Egzamin-Zawodowy-E14-EE09-INF03/blob/main/inf03/inf03_2026_01_05/inf_03_2026_01_05_SG.pdf">
+        <h4>inf03-2026-01-05</h4></a><br>
+      <div class="tags">
+        <span class="tag">PHP State (Radio)</span>
+        <span class="tag">SQL LEFT JOIN</span>
+        <span class="tag">SQL CURDATE()</span>
+        <span class="tag">CSS :hover</span>
+      </div>
+      <p>Obsługa formularzy z polami typu radio (zapamiętywanie wyboru), zaawansowane złączenia szukające brakujących rekordów w relacji oraz wstawianie bieżącej daty prosto z poziomu bazy danych.</p>
+      <a href="inf03/inf03-2026-01-05.html" class="btn-open">Otwórz ściągawkę 🚀</a>
+    </div>
+
+    <div class="exam-card">
+      <h2>Arkusz SG - Korona Gór Polskich</h2>
+      <a href="https://github.com/Chr1skyy/Egzamin-Zawodowy-E14-EE09-INF03/blob/main/inf03/inf03_2026_01_08/inf_03_2026_01_08_SG.pdf">
+      <h4>inf03-2026-01-08</h4></a><br>
+      <div class="tags">
+        <span class="tag">PHP</span>
+        <span class="tag">MySQL</span>
+        <span class="tag">GET / POST</span>
+        <span class="tag">CSS :nth-child</span>
+      </div>
+      <p>Przekazywanie ID w pasku adresu, relacyjne zapytania SQL z operatorem LIKE oraz specyficzne ukrywanie bloków w CSS.</p>
+      <a href="inf03/inf03-2026-01-08.html" class="btn-open">Otwórz ściągawkę 🚀</a>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

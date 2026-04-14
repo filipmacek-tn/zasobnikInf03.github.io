@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ściągawka INF.03 - Konfigurator Samochodów</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #27ae60; /* Zielony motyw pasujący do zadania */
+            --code-bg: #2d2d2d;
+            --code-color: #f8f8f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .poster-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e1e8ed;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+        }
+
+        .card h2::before {
+            content: '📌';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #34495e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        code {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            border: 1px solid #111;
+        }
+
+        .highlight { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .variable { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster-container">
+    <header>
+        <h1>🚀 Ściągawka Egzaminacyjna INF.03</h1>
+        <p>Zadanie: Konfigurator Samochodów (SG) – PHP bez pętli i nietypowe zapytania SQL</p>
+    </header>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <h2>1. SQL: Losowanie i funkcje agregujące</h2>
+            <p>Arkusz ten wymagał wyciągania losowych rekordów, jak i korzystania z funkcji obliczeniowych (średnia, wartość maksymalna) wraz z nadawaniem tzw. Aliasów (własnych nazw kolumn).</p>
+
+            <h3>Funkcje agregujące i Aliasy (AS)</h3>
+            <p>Należy nazwać wynikową kolumnę, jeśli jej nazwa składa się z wielu słów, trzeba użyć cudzysłowu (np. <code>AS "Średnia cena"</code>).</p>
+            <pre><span class="highlight">SELECT</span> <span class="highlight">AVG</span>(cena) <span class="highlight">AS</span> <span class="string">"Średnia cena"</span>, <span class="highlight">MAX</span>(cena) <span class="highlight">AS</span> <span class="string">"Maksymalna cena"</span>
+<span class="highlight">FROM</span> pojazdy <span class="highlight">WHERE</span> model = <span class="string">"meta"</span>;</pre>
+
+            <h3>Losowanie rekordów z bazy (RAND)</h3>
+            <p>Aby wyciągnąć losowe dane z MySQL, używamy sortowania <code>ORDER BY RAND()</code> i ograniczamy wynik instrukcją <code>LIMIT</code>.</p>
+            <pre><span class="highlight">SELECT</span> marka, model, cena <span class="highlight">FROM</span> pojazdy
+<span class="highlight">ORDER BY RAND</span>() <span class="highlight">LIMIT</span> <span class="string">2</span>;</pre>
+        </div>
+
+        <div class="card">
+            <h2>2. PHP: Pobieranie danych "na piechotę"</h2>
+            <p>Gdy projekt strony (np. skomplikowana tabela z atrybutem <code>rowspan</code>) uniemożliwia proste zastosowanie pętli <code>while</code>, wynik z bazy pobieramy manualnie.</p>
+
+            <p>Zamiast pętli, wywołujemy funkcję <code>mysqli_fetch_array()</code> pojedynczo i ręcznie przeplatamy zmienne w kodzie HTML (skrypt w środkowej kolumnie).</p>
+            <pre><span class="comment">// LIMIT 2 w SQL oznacza, że mamy dokładnie dwa rekordy.</span>
+
+<span class="comment">// 1. Wyciągnięcie pierwszego rekordu</span>
+<span class="variable">$vehicle1</span> = <span class="highlight">mysqli_fetch_array</span>(<span class="variable">$result</span>);
+<span class="highlight">echo</span> <span class="string">"&lt;td&gt;</span>{<span class="variable">$vehicle1</span>['marka']}<span class="string">&lt;/td&gt;&lt;td rowspan='2'&gt;</span>{<span class="variable">$vehicle1</span>['cena']}<span class="string">&lt;/td&gt;"</span>;
+
+<span class="comment">// ... kod wstawiający np. obrazek pośrodku tabeli HTML ...</span>
+
+<span class="comment">// 2. Wyciągnięcie drugiego rekordu</span>
+<span class="variable">$vehicle2</span> = <span class="highlight">mysqli_fetch_array</span>(<span class="variable">$result</span>);
+<span class="highlight">echo</span> <span class="string">"&lt;td&gt;</span>{<span class="variable">$vehicle2</span>['marka']}<span class="string">&lt;/td&gt;&lt;td rowspan='2'&gt;</span>{<span class="variable">$vehicle2</span>['cena']}<span class="string">&lt;/td&gt;"</span>;</pre>
+        </div>
+
+        <div class="card">
+            <h2>3. PHP: Operacje matematyczne na danych</h2>
+            <p>Egzamin wymagał wyświetlenia w tabeli ceny, która była sumą "ceny podstawowej" pojazdu i "dopłaty" za konkretny lakier pobrany z innej tabeli.</p>
+
+            <p>Wyciągasz kolumny relacyjnym zapytaniem JOIN, a matematykę robisz tuż przed wypisaniem HTML za pomocą słówka <code>echo</code>.</p>
+            <pre><span class="comment">// Pętla obsługująca klasyczną, prostą tabelę w lewej kolumnie</span>
+<span class="highlight">while</span> (<span class="variable">$row</span> = <span class="highlight">mysqli_fetch_array</span>(<span class="variable">$result</span>)) {
+
+    <span class="comment">// SUMOWANIE: cena (z pojazdy) + doplata (z kolory)</span>
+    <span class="variable">$fullPrice</span> = <span class="variable">$row</span>[<span class="string">'cena'</span>] + <span class="variable">$row</span>[<span class="string">'doplata'</span>];
+
+    <span class="highlight">echo</span> <span class="string">"&lt;tr&gt;
+        &lt;td&gt;</span>{<span class="variable">$row</span>['marka']}<span class="string">&lt;/td&gt;
+        &lt;td&gt;</span>{<span class="variable">$row</span>['nazwa']}<span class="string">&lt;/td&gt;
+        &lt;td&gt;</span>{<span class="variable">$fullPrice</span>}<span class="string">&lt;/td&gt;  &lt;!-- Wrzucenie gotowego wyniku --&gt;
+    &lt;/tr&gt;"</span>;
+}</pre>
+        </div>
+
+        <div class="card">
+            <h2>4. CSS: Tabele i ułożenie bloków</h2>
+            <p>Należy zwrócić szczególną uwagę na złączenie krawędzi (border-collapse) oraz podświetlanie elementów formularzy/tabel przy najechaniu myszką.</p>
+
+            <h3>Tradycyjne menu jako element "Liniowo-blokowy"</h3>
+            <p>Nagłówki <code>&lt;h2&gt;</code> naturalnie są blokowe (schodzą do nowej linii). Aby ułożyć z nich poziome menu z ustaleniem szerokości:</p>
+            <pre><span class="highlight">h2</span> {
+    <span class="variable">display</span>: <span class="string">inline-block</span>;
+    <span class="variable">width</span>: <span class="string">33%</span>;
+}</pre>
+
+            <h3>Obramowanie łączone i podświetlanie wierszy</h3>
+            <pre><span class="highlight">table</span> {
+    <span class="variable">border-collapse</span>: <span class="string">collapse</span>; <span class="comment">/* Pojedyncza, ciągła linia dla komórek */</span>
+}
+
+<span class="comment">/* Selektor wyłapujący najechanie myszką (:hover) na WIERSZ w lewej sekcji */</span>
+<span class="highlight">#left tr:hover</span> {
+    <span class="variable">background-color</span>: <span class="string">forestgreen</span>;
+}</pre>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

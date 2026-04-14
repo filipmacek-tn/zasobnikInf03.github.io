@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ściągawka INF.03 - Zdrowy Bazarek</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #1abc9c;
+            --code-bg: #2d2d2d;
+            --code-color: #f8f8f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .poster-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e1e8ed;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+        }
+
+        .card h2::before {
+            content: '📌';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #34495e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        code {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            border: 1px solid #111;
+        }
+
+        .highlight { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .variable { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster-container">
+    <header>
+        <h1>🚀 Ściągawka Egzaminacyjna INF.03</h1>
+        <p>Zadanie: Zdrowy Bazarek (SG) – Kluczowe i problematyczne zagadnienia</p>
+    </header>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <h2>1. Dynamiczna lista rozwijana (Select) w PHP</h2>
+            <p>Jedno z najczęstszych zadań na egzaminie to pobranie danych z bazy i wypisanie ich jako opcji w formularzu <code>&lt;select&gt;</code>.</p>
+            <p>Pamiętaj, że w atrybucie <code>value</code> ląduje z reguły <b>id</b> rekordu, a między znacznikami - jego <b>nazwa</b>.</p>
+
+            <pre><span class="highlight">&lt;select</span> <span class="variable">name</span>=<span class="string">"towar"</span><span class="highlight">&gt;</span>
+<span class="highlight">&lt;?php</span>
+<span class="variable">$query2</span> = <span class="string">"SELECT id, nazwa FROM towar;"</span>;
+<span class="variable">$result</span> = <span class="highlight">mysqli_query</span>(<span class="variable">$connect</span>, <span class="variable">$query2</span>);
+
+<span class="highlight">while</span> (<span class="variable">$row</span> = <span class="highlight">mysqli_fetch_array</span>(<span class="variable">$result</span>)) {
+    <span class="comment">// Generowanie tagów opcji dla każdej pozycji w bazie</span>
+    <span class="highlight">echo</span> <span class="string">"&lt;option value='</span>{<span class="variable">$row</span>['id']}<span class="string">'&gt;</span>{<span class="variable">$row</span>['nazwa']}<span class="string">&lt;/option&gt;"</span>;
+}
+<span class="highlight">?&gt;</span>
+<span class="highlight">&lt;/select&gt;</span></pre>
+        </div>
+
+        <div class="card">
+            <h2>2. Odbiór danych z formularza (POST) i obliczenia</h2>
+            <p>Skrypt ten wykonuje się <b>tylko wtedy</b>, gdy wciśnięto przycisk typu submit. Następnie pobieramy id towaru i wagę, sprawdzamy cenę w bazie i obliczamy kwotę.</p>
+
+            <pre><span class="comment">// Sprawdzenie, czy formularz został wysłany (przycisk name="submit")</span>
+<span class="highlight">if</span> (<span class="highlight">isset</span>(<span class="variable">$_POST</span>[<span class="string">'submit'</span>])) {
+
+    <span class="comment">// 1. Pobranie danych z pól formularza</span>
+    <span class="variable">$id_towaru</span> = <span class="variable">$_POST</span>[<span class="string">'towar'</span>];
+    <span class="variable">$waga</span> = <span class="variable">$_POST</span>[<span class="string">'waga'</span>];
+
+    <span class="comment">// 2. Pobranie ceny tego konkretnego towaru z bazy</span>
+    <span class="variable">$query3</span> = <span class="string">"SELECT rodzaj, nazwa, cena FROM towar WHERE id = <span class="variable">$id_towaru</span>;"</span>;
+    <span class="variable">$result</span> = <span class="highlight">mysqli_query</span>(<span class="variable">$connect</span>, <span class="variable">$query3</span>);
+    <span class="variable">$row</span> = <span class="highlight">mysqli_fetch_array</span>(<span class="variable">$result</span>);
+
+    <span class="comment">// 3. Obliczenia (waga * cena wyciągnięta z bazy)</span>
+    <span class="variable">$wartosc</span> = <span class="variable">$waga</span> * <span class="highlight">intval</span>(<span class="variable">$row</span>[<span class="string">'cena'</span>]);
+
+    <span class="comment">// 4. Wyświetlenie wyniku</span>
+    <span class="highlight">echo</span> <span class="string">"&lt;p&gt;</span>{<span class="variable">$row</span>['rodzaj']} {<span class="variable">$row</span>['nazwa']}<span class="string"> wartość <span class="variable">$wartosc</span> zł&lt;/p&gt;"</span>;
+}</pre>
+        </div>
+
+        <div class="card">
+            <h2>3. Kluczowe zapytanie SQL: INSERT INTO</h2>
+            <p>Dodanie nowego zamówienia wymaga umieszczenia odpowiedniego rekordu w bazie danych na końcu omawianego wyżej skryptu (po obliczeniach).</p>
+
+            <h3>Wstawianie z kluczem nadawanym automatycznie (Auto Increment)</h3>
+            <p>Gdy pole "id" samo ma nadawać sobie kolejne numery, w zapytaniu zamiast konkretnej liczby wysyłamy wartość <code>NULL</code>.</p>
+            <pre><span class="comment">// Pola w tabeli to kolejno: id, id_towar, id_sklep, liczba_kg</span>
+<span class="variable">$query4</span> = <span class="string">"INSERT INTO zamowienie VALUES (NULL, <span class="variable">$id_towaru</span>, 2, <span class="variable">$waga</span>);"</span>;
+
+<span class="comment">// Wykonanie zapytania modyfikującego bazę</span>
+<span class="highlight">mysqli_query</span>(<span class="variable">$connect</span>, <span class="variable">$query4</span>);</pre>
+        </div>
+
+        <div class="card">
+            <h2>4. CSS: Overflow i obramowanie kropkowe</h2>
+            <p>Zadanie wymagało zastosowania nietypowego obramowania oraz ograniczenia widoczności elementów, które wychodzą poza blok.</p>
+
+            <h3>Ukrywanie nadmiaru w nawigacji (overflow)</h3>
+            <p>Nawigacja ma wysokość 150px. Jeśli pętla PHP wygeneruje za dużo obrazków (np. 10), te które się nie zmieszczą na wysokość, zostaną obcięte.</p>
+            <pre><span class="highlight">nav</span> {
+    <span class="variable">height</span>: <span class="string">150px</span>;
+    <span class="variable">overflow</span>: <span class="string">hidden</span>; <span class="comment">/* Ukrywa elementy wystające poza blok */</span>
+}</pre>
+
+            <h3>Obramowanie "dotted" i promienie</h3>
+            <p>Specyficzne ostylowanie obrazka po prawej stronie (kropkowana, zielona ramka).</p>
+            <pre><span class="highlight">aside img</span> {
+    <span class="variable">border</span>: <span class="string">2px dotted forestgreen</span>;
+    <span class="variable">border-radius</span>: <span class="string">40px</span>; <span class="comment">/* Zaokrąglenie rogów */</span>
+}</pre>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

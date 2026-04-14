@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ściągawka INF.03 - Korona Gór Polskich</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #1abc9c;
+            --code-bg: #2d2d2d;
+            --code-color: #f8f8f2;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--primary-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .poster-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 20px;
+            padding: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid #e1e8ed;
+            border-left: 5px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 25px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        .card h2 {
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            font-size: 1.5em;
+        }
+
+        .card h2::before {
+            content: '📌';
+            margin-right: 10px;
+            font-size: 1.2em;
+        }
+
+        h3 {
+            margin-top: 25px;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+            color: #34495e;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 5px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        code {
+            background-color: #e8f0fe;
+            color: #1a73e8;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: var(--code-bg);
+            color: var(--code-color);
+            padding: 15px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: Consolas, monospace;
+            font-size: 0.9em;
+            line-height: 1.4;
+            margin-bottom: 15px;
+            border: 1px solid #111;
+        }
+
+        .highlight { color: #ff79c6; }
+        .string { color: #f1fa8c; }
+        .variable { color: #50fa7b; }
+        .comment { color: #6272a4; font-style: italic; }
+
+        /* Style dla tabeli porównawczej */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95em;
+        }
+        th, td {
+            border: 1px solid #e1e8ed;
+            padding: 10px;
+            text-align: left;
+        }
+        th {
+            background-color: #f8f9fa;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        tr:nth-child(even) {
+            background-color: #fcfcfc;
+        }
+
+        @media (max-width: 768px) {
+            .grid-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="poster-container">
+    <header>
+        <h1>🚀 Ściągawka Egzaminacyjna INF.03</h1>
+        <p>Zadanie: Korona Gór Polskich (SG) – Kluczowe i problematyczne zagadnienia<br>
+        <b>Inf03-2026-01-08</b></p>
+    </header>
+
+    <div class="grid-container">
+
+        <div class="card">
+            <h2>1. Przekazywanie danych: GET vs POST</h2>
+            <p>W zadaniu użyliśmy metody GET, która przekazuje <code>id</code> w adresie URL. Warto jednak znać też metodę POST.</p>
+
+            <h3>Metoda GET (Dane w URL)</h3>
+            <strong>Wysyłanie (index.php):</strong>
+            <pre><span class="highlight">echo</span> <span class="string">"&lt;a href='szczyty.php?id=</span>{<span class="variable">$row</span>['id']}<span class="string">'&gt;Link&lt;/a&gt;"</span>;</pre>
+
+            <strong>Odbieranie (szczyty.php):</strong>
+            <pre><span class="variable">$id</span> = <span class="variable">$_GET</span>[<span class="string">'id'</span>]; <span class="comment">// Pobiera z paska adresu</span></pre>
+
+            <h3>Metoda POST (Dane w tle)</h3>
+            <p>Używana głównie do przesyłania formularzy, logowania i danych wrażliwych. Nie widać ich w adresie URL.</p>
+            <strong>Wysyłanie (HTML):</strong>
+            <pre><span class="highlight">&lt;form</span> <span class="variable">action</span>=<span class="string">"zapisz.php"</span> <span class="variable">method</span>=<span class="string">"POST"</span><span class="highlight">&gt;</span>
+    &lt;input type="text" name="haslo"&gt;
+    &lt;button type="submit"&gt;Wyślij&lt;/button&gt;
+<span class="highlight">&lt;/form&gt;</span></pre>
+
+            <strong>Odbieranie (zapisz.php):</strong>
+            <pre><span class="variable">$haslo</span> = <span class="variable">$_POST</span>[<span class="string">'haslo'</span>]; <span class="comment">// Pobiera ukryte dane</span></pre>
+
+            <h3>Porównanie metod</h3>
+            <table>
+                <tr>
+                    <th>Cecha</th>
+                    <th>GET</th>
+                    <th>POST</th>
+                </tr>
+                <tr>
+                    <td><b>Widoczność</b></td>
+                    <td>Tak (w adresie URL)</td>
+                    <td>Nie (ukryte w ciele żądania)</td>
+                </tr>
+                <tr>
+                    <td><b>Limit danych</b></td>
+                    <td>Ograniczony (ok. 2000 znaków)</td>
+                    <td>Brak limitu (np. wysyłanie plików)</td>
+                </tr>
+                <tr>
+                    <td><b>Zastosowanie</b></td>
+                    <td>Wyszukiwarki, paginacja, filtry</td>
+                    <td>Formularze rejestracji, logowania</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>2. Obsługa bazy MySQL (Proceduralnie vs Obiektowo)</h2>
+            <p>Egzamin można rozwiązać na dwa sposoby. W zadaniu zostało użyte klasyczne podejście strukturalne, jednak warto znać nowocześniejsze podejście obiektowe.</p>
+
+            <h3>Wersja Strukturalna (Proceduralna)</h3>
+            <p>Używa funkcji przyjmujących identyfikator połączenia <code>$connect</code> jako argument.</p>
+            <pre><span class="comment">// 1. Połączenie z serwerem</span>
+<span class="variable">$connect</span> = <span class="highlight">mysqli_connect</span>(<span class="string">'localhost'</span>, <span class="string">'root'</span>, <span class="string">''</span>, <span class="string">'korona'</span>);
+
+<span class="comment">// 2. Przygotowanie i wykonanie zapytania</span>
+<span class="variable">$query1</span> = <span class="string">"SELECT id, nazwa FROM szczyty"</span>;
+<span class="variable">$result</span> = <span class="highlight">mysqli_query</span>(<span class="variable">$connect</span>, <span class="variable">$query1</span>);
+
+<span class="comment">// 3. Przetwarzanie wyników - pętla while</span>
+<span class="highlight">while</span> (<span class="variable">$row</span> = <span class="highlight">mysqli_fetch_array</span>(<span class="variable">$result</span>)) {
+    <span class="comment">/* operacje na wierszu, np. echo $row['nazwa']; */</span>
+}
+
+<span class="comment">// 4. Zamknięcie połączenia</span>
+<span class="highlight">mysqli_close</span>(<span class="variable">$connect</span>);</pre>
+
+            <h3>Wersja Obiektowa (OOP) - Nowocześniejsza</h3>
+            <p>Traktuje połączenie jako <strong>obiekt</strong>, na którym wywołujemy metody (np. <code>->query()</code> zamiast <code>mysqli_query()</code>).</p>
+            <pre><span class="comment">// 1. Utworzenie obiektu połączenia (słowo kluczowe 'new')</span>
+<span class="variable">$mysqli</span> = <span class="highlight">new</span> <span class="highlight">mysqli</span>(<span class="string">'localhost'</span>, <span class="string">'root'</span>, <span class="string">''</span>, <span class="string">'korona'</span>);
+
+<span class="comment">// 2. Wykonanie zapytania przez metodę obiektu</span>
+<span class="variable">$query1</span> = <span class="string">"SELECT id, nazwa FROM szczyty"</span>;
+<span class="variable">$result</span> = <span class="variable">$mysqli</span>-><span class="highlight">query</span>(<span class="variable">$query1</span>);
+
+<span class="comment">// 3. Przetwarzanie wyników - metoda fetch_assoc()</span>
+<span class="highlight">while</span> (<span class="variable">$row</span> = <span class="variable">$result</span>-><span class="highlight">fetch_assoc</span>()) {
+    <span class="comment">/* operacje na wierszu, np. echo $row['nazwa']; */</span>
+}
+
+<span class="comment">// 4. Zamknięcie połączenia metodą obiektu</span>
+<span class="variable">$mysqli</span>-><span class="highlight">close</span>();</pre>
+        </div>
+
+        <div class="card">
+            <h2>3. Problemowe zapytania SQL (JOIN i LIKE)</h2>
+            <p>Trudność w zapytaniach polegała na odpowiednim połączeniu tabel i użyciu wzorca wyszukiwania tekstu.</p>
+
+            <h3>Zapytanie 3 (Złączenie tabel - JOIN)</h3>
+            <p>Łączymy tabele <code>szczyty</code> i <code>opis</code> używając klucza obcego <code>szczyty_id</code>.</p>
+            <pre><span class="highlight">SELECT</span> szczyty.plik, szczyty.nazwa, szczyty.wysokosc, szczyty.pasmo, opis.opis
+<span class="highlight">FROM</span> szczyty
+<span class="highlight">JOIN</span> opis <span class="highlight">ON</span> szczyty.id = opis.szczyty_id
+<span class="highlight">WHERE</span> szczyty.id = <span class="string">1</span>;</pre>
+
+            <h3>Zapytanie 4 (Operator LIKE)</h3>
+            <p>Wyszukiwanie pasm rozpoczynających się od słowa "Beskid". Znak <code>%</code> zastępuje dowolny ciąg znaków.</p>
+            <pre><span class="highlight">SELECT</span> nazwa, wysokosc, pasmo
+<span class="highlight">FROM</span> szczyty
+<span class="highlight">WHERE</span> pasmo <span class="highlight">LIKE</span> <span class="string">'Beskid%'</span>;</pre>
+        </div>
+
+        <div class="card">
+            <h2>4. Kruczki w arkuszu stylów CSS</h2>
+            <p>Zadanie wymusza użycie specyficznych selektorów pod "przyszłą rozbudowę witryny" i obsługę przepełnienia.</p>
+
+            <h3>Pseudo-klasa :nth-child(n)</h3>
+            <p>Pozwala na stylowanie konkretnego dziecka (wystąpienia) znacznika na liście lub w kontenerze docelowym.</p>
+            <pre><span class="highlight">span:nth-child</span>(2) { <span class="variable">font-size</span>: <span class="string">200%</span>; }
+<span class="highlight">span:nth-child</span>(11) { <span class="variable">font-size</span>: <span class="string">200%</span>; }</pre>
+
+            <h3>Ukrywanie nadmiaru tekstu/obrazów (overflow)</h3>
+            <p>Jeśli zawartość sekcji (np. miniatury) przekracza ustalone 90px wysokości bloku, musi zostać odcięta (ukryta).</p>
+            <pre><span class="highlight">section</span> {
+    <span class="variable">height</span>: <span class="string">90px</span>;
+    <span class="variable">overflow</span>: <span class="string">hidden</span>; <span class="comment">/* To ucina to, co wystaje */</span>
+}</pre>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>
